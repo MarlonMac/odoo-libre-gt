@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_felplex_cancel_wizard_form" model="ir.ui.view">
+        <field name="name">felplex.cancel.wizard.form</field>
+        <field name="model">felplex.cancel.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Anular DTE en SAT">
+                <sheet>
+                    <div class="alert alert-danger" role="alert">
+                        <i class="fa fa-warning mr-2" title="Peligro"></i>
+                        <b>¡Advertencia Irreversible!</b> 
+                        Esta acción anulará el DTE directamente en la SAT y cancelará la factura en Odoo. 
+                        Asegúrese de estar dentro del período legal permitido.
+                    </div>
+                    <group>
+                        <field name="move_id" invisible="1"/>
+                        <field name="reason" placeholder="Ej. Error en NIT del cliente, Monto incorrecto..."/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm_cancel" string="Confirmar Anulación" type="object" class="btn-danger" icon="fa-ban"/>
+                    <button string="Descartar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_felplex_cancel_wizard" model="ir.actions.act_window">
+        <field name="name">Anular DTE SAT</field>
+        <field name="res_model">felplex.cancel.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

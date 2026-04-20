@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_felplex_company_config_form" model="ir.ui.view">
+        <field name="name">felplex.company.config.form.base</field>
+        <field name="model">felplex.company.config</field>
+        <field name="arch" type="xml">
+            <form string="Configuración FELplex">
+                <sheet>
+                    <div class="alert alert-warning text-center" role="alert" 
+                         invisible="country_code in ('GT', 'SV')">
+                        <i class="fa fa-exclamation-triangle mr-2" title="Advertencia"></i>
+                        <b>Atención:</b> Parece que el módulo de localización FELplex para el país de esta compañía no está instalado o el país no está soportado aún.
+                    </div>
+                    
+                    <group>
+                        <group name="base_config" string="Credenciales Base">
+                            <field name="company_id"/>
+                            <field name="country_id" readonly="1"/>
+                            <field name="country_code" invisible="1"/>
+                            <field name="environment"/>
+                            <field name="api_key" password="True"/>
+                        </group>
+                        <group name="country_specific_config" string="Configuración Local">
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_felplex_company_config" model="ir.actions.act_window">
+        <field name="name">Configuración FELplex</field>
+        <field name="res_model">felplex.company.config</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_felplex_config_root" 
+              name="FELplex" 
+              parent="account.menu_finance_configuration" 
+              sequence="100"/>
+              
+    <menuitem id="menu_felplex_company_config" 
+              name="Ajustes por Compañía" 
+              parent="menu_felplex_config_root" 
+              action="action_felplex_company_config" 
+              sequence="10"/>
+</odoo>

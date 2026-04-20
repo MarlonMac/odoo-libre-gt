@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_felplex_document_list" model="ir.ui.view">
+        <field name="name">felplex.document.list</field>
+        <field name="model">felplex.document</field>
+        <field name="arch" type="xml">
+            <list string="Documentos FELplex" create="0" edit="0" default_order="create_date desc">
+                <field name="create_date" string="Fecha"/>
+                <field name="move_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="felplex_uuid"/>
+                <field name="state" 
+                       decoration-success="state == 'certified'" 
+                       decoration-danger="state == 'error'" 
+                       decoration-info="state == 'draft'" 
+                       widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_felplex_document_pivot" model="ir.ui.view">
+        <field name="name">felplex.document.pivot</field>
+        <field name="model">felplex.document</field>
+        <field name="arch" type="xml">
+            <pivot string="Reporte de Certificaciones FELplex" sample="1">
+                <field name="create_date" type="row" interval="month"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_felplex_document_graph" model="ir.ui.view">
+        <field name="name">felplex.document.graph</field>
+        <field name="model">felplex.document</field>
+        <field name="arch" type="xml">
+            <graph string="Análisis de Emisión DTE" type="bar" sample="1">
+                <field name="create_date" interval="day"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_felplex_document_form" model="ir.ui.view">
+        <field name="name">felplex.document.form</field>
+        <field name="model">felplex.document</field>
+        <field name="arch" type="xml">
+            <form string="Documento FELplex" create="0" edit="0">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="move_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="felplex_uuid"/>
+                            <field name="document_url" widget="url" invisible="document_url == False"/>
+                            <field name="create_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Petición JSON" groups="base.group_no_one">
+                            <field name="raw_request" widget="ace"/>
+                        </page>
+                        <page string="Respuesta JSON" groups="base.group_no_one">
+                            <field name="raw_response" widget="ace"/>
+                        </page>
+                        <page string="Log de Error" invisible="error_message == False">
+                            <field name="error_message" class="text-danger"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_felplex_document_list" model="ir.actions.act_window">
+        <field name="name">DTEs Asociados</field>
+        <field name="res_model">felplex.document</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('move_id', '=', active_id)]</field>
+        <field name="context">{'default_move_id': active_id}</field>
+    </record>
+
+    <record id="action_felplex_document_all" model="ir.actions.act_window">
+        <field name="name">Reportes y Auditoría DTE</field>
+        <field name="res_model">felplex.document</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aún no hay documentos electrónicos registrados.
+            </p>
+            <p>
+                Aquí aparecerá el histórico completo de certificaciones, anulaciones y errores de la SAT para realizar auditorías e inteligencia de negocios.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_felplex_document_all" 
+              name="Auditoría de DTEs" 
+              parent="l10n_felplex.menu_felplex_config_root" 
+              action="action_felplex_document_all" 
+              sequence="20"/>
+</odoo>

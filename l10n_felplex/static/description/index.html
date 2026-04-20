@@ -1,0 +1,42 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#875A7B;">Integración FELplex (Módulo Base)</h2>
+        <h3 class="oe_slogan">Framework de Facturación Electrónica Multi-País</h3>
+        <div class="oe_demo oe_picture oe_screenshot">
+            <p class="oe_mt32 text-center">
+                Este es un módulo técnico central. Su propósito es proveer una arquitectura limpia, robusta y escalable
+                para la integración de Odoo 19 CE con FELplex LATAM.
+            </p>
+            <div class="alert alert-warning text-center" role="alert">
+                <i class="fa fa-warning"></i> <b>Atención:</b> Necesitas instalar la localización de tu país (Ej.
+                <i>l10n_gt_felplex</i>) para que este módulo se active en la facturación.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h3 class="oe_slogan">Arquitectura OCA Compliant</h3>
+        <div class="col-md-6">
+            <div class="oe_row_img oe_centered">
+                <i class="fa fa-cogs fa-5x text-primary" style="margin-bottom: 20px;"></i>
+            </div>
+            <h4 class="oe_mt16 text-center">Inyección de Dependencias</h4>
+            <p class="text-justify">
+                Los módulos locales inyectan sus mapeadores y validadores dinámicamente al módulo base a través de un
+                orquestador. Cero acoplamiento, alta cohesión.
+            </p>
+        </div>
+        <div class="col-md-6">
+            <div class="oe_row_img oe_centered">
+                <i class="fa fa-shield fa-5x text-primary" style="margin-bottom: 20px;"></i>
+            </div>
+            <h4 class="oe_mt16 text-center">Atomicidad (Pre-Action Post)</h4>
+            <p class="text-justify">
+                La certificación ocurre milisegundos <b>antes</b> de asentar el apunte contable. Si la API falla, la
+                factura se queda en borrador de forma segura. Sin reversas innecesarias.
+            </p>
+        </div>
+    </div>
+</section>

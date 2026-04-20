@@ -1,0 +1,20 @@
+{
+    "name": "FELplex - Módulo Base EDI",
+    "version": "19.0.1.0.0",
+    "category": "Accounting/Localizations",
+    "summary": "Módulo base para integración multicountry con FELplex",
+    "author": "Marlon Macario - IQ7",
+    "website": "https://www.iqsiete.com",
+    "license": "LGPL-3",
+    "depends": ["account"],
+    "data": [
+        "security/felplex_security.xml",
+        "security/ir.model.access.csv",
+        "views/felplex_company_config_views.xml",
+        "views/felplex_document_views.xml",
+        "wizard/felplex_cancel_wizard_views.xml",
+    ],
+    "installable": True,
+    "application": False,
+    "auto_install": False,
+}
